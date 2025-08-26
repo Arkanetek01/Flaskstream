@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Videos{% endblock %}
+{% block content %}
+<h2>Available Videos</h2>
+{% if videos %}
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for video in videos %}
+        <div class="col">
+            <div class="card h-100">
+                <video controls class="card-img-top" preload="metadata">
+                    <source src="{{ url_for('stream_video', filename=video) }}" type="video/mp4" />
+                    Your browser does not support the video tag.
+                </video>
+                <div class="card-body">
+                    <h5 class="card-title">{{ video }}</h5>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No videos uploaded yet.</p>
+{% endif %}
+<a href="{{ url_for('upload') }}" class="btn btn-success mt-3">Upload New Video</a>
+{% endblock %}

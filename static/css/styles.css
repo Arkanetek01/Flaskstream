@@ -1,0 +1,7 @@
+body {
+    padding-bottom: 50px;
+}
+video {
+    max-height: 200px;
+    width: 100%;
+}

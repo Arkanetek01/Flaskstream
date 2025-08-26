@@ -1,0 +1,8 @@
+Flask
+Flask-Login
+Flask-Admin
+Flask-WTF
+Flask-SQLAlchemy
+Werkzeug
+opencv-python
+gsap
